@@ -148,8 +148,9 @@ table.reg td,table.reg th{border-bottom:1px dashed #a79470;padding:6px 4px;text-
 .screen h1{font-size:clamp(34px,6vw,58px);color:var(--gold2);margin:8px 0 2px;line-height:1.05}
 .screen .sub{font-family:'Special Elite';color:var(--muted);letter-spacing:.1em;margin-bottom:24px}
 .story{text-align:left}
-.rules{text-align:left;border:1px solid var(--line);border-radius:8px;padding:14px 20px;background:rgba(0,0,0,.3);margin:18px 0;font-size:17px}
-.rules li{margin:4px 0}
+.rules{text-align:left;margin:20px 0 0;padding:16px 0 0 22px;border-top:1px dashed #a79470;font-size:16px}
+.rules li{margin:6px 0}
+.rules li::marker{color:#9b2b20}
 .names{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:16px 0 22px}
 .names input{background:#0f0c0a;border:1px solid var(--gold);color:var(--cream);padding:10px 14px;border-radius:4px;font:inherit;width:230px}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#0f0c0a;border:1px solid var(--gold);color:var(--cream);padding:12px 20px;border-radius:6px;opacity:0;transition:.3s;z-index:40;max-width:min(560px,92vw);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.6)}
@@ -167,23 +168,27 @@ body{background:radial-gradient(ellipse at top,#1d3a2c 0%,#0a1510 70%) fixed;ove
 .wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:16px}
 .head{text-align:center;padding:10px 0 6px}
 .head h1{font-size:clamp(30px,6vw,52px);color:var(--gold2);margin:4px 0;line-height:1.05}
-.head .sub{font-family:'Special Elite';color:#cfd8c8;letter-spacing:.12em;font-size:13px}
+.head h1{margin:12px 0 0;text-wrap:balance}
+.head .sub{margin:10px 0 0;font-family:'EB Garamond',Georgia,serif;font-style:italic;font-size:19px;color:#cfd8c8}
 .town{display:block;width:100%;max-width:900px;margin:6px auto 0;height:auto}
 .bar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0 16px}
-.doors{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
-@media(max-width:720px){.doors{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:420px){.doors{grid-template-columns:repeat(3,1fr)}}
+.doors{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:1000px;margin:0 auto}
+@media(max-width:720px){.doors{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:420px){.doors{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .door{position:relative;aspect-ratio:.8;border-radius:10px 10px 4px 4px;border:2px solid #7a5a2a;background:linear-gradient(160deg,#8a2424,#5a1414);color:var(--gold2);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:.2s;box-shadow:inset 0 0 0 4px rgba(242,216,150,.15),0 6px 16px rgba(0,0,0,.5);font-family:'Playfair Display'}
 .door:nth-child(3n){background:linear-gradient(160deg,#1f5a3c,#0f3020)}
 .door:nth-child(4n){background:linear-gradient(160deg,#3a3f7a,#1e2250)}
 .door .n{font-size:clamp(26px,5vw,40px);font-weight:700;text-shadow:0 2px 0 rgba(0,0,0,.4)}
-.door .s{font-family:'Special Elite';font-size:11px;opacity:.85;text-align:center;padding:0 4px}
+.door .s{font-family:'EB Garamond',Georgia,serif;font-size:14px;line-height:1.2;text-align:center;padding:0 4px}
 .door:hover{transform:translateY(-3px)}
-.door.locked{filter:grayscale(.55) brightness(.6);cursor:not-allowed}
+.door.locked{cursor:not-allowed}
+.door.locked:hover{transform:none}
 .door.done{background:linear-gradient(160deg,#efe4c8,#d8c79f)!important;color:#5a1414;border-color:var(--gold)}
-.door.today{outline:3px solid var(--gold2);animation:glow 2s infinite}
+.door.today{outline:3px solid var(--gold2);outline-offset:3px;animation:glow 2s infinite}
+.door.today .s{background:var(--gold2)!important;color:#5a1414;font-weight:600}
 @keyframes glow{50%{box-shadow:0 0 22px rgba(242,216,150,.6)}}
 .door.d24{grid-column:span 2;aspect-ratio:1.6}
+@media(max-width:720px){.door.d24{grid-column:auto;aspect-ratio:.8}}
 .carnet{margin-top:20px}
 .clue{border-left:3px solid var(--gold);padding:6px 12px;margin:6px 0;background:rgba(242,216,150,.06);font-size:16px}
 .clue b{font-family:'Special Elite';color:var(--gold2);font-size:13px;margin-right:6px}
@@ -218,7 +223,7 @@ body{background:radial-gradient(ellipse at top,#1d3a2c 0%,#0a1510 70%) fixed;ove
 .door.illus,.door.illus.done{background:#3a2a1e!important;border-color:#5a3a20;padding:0;overflow:hidden;justify-content:flex-start}
 .door.illus .ill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .door.illus .n{position:absolute;top:6.4%;height:17.6%;left:0;right:0;display:flex;align-items:center;justify-content:center;color:#7a2a1e;text-shadow:none;font-size:clamp(18px,3.6vw,30px)}
-.door.illus .s{position:absolute;bottom:5%;left:12%;right:12%;background:rgba(243,232,208,.92);color:#5a1414;border-radius:3px;font-size:10px;padding:1px 2px}
+.door.illus .s{position:absolute;bottom:4%;left:10%;right:10%;background:#f3e8d0;color:#5a1414;border-radius:3px;font-size:clamp(12px,1.5vw,15px);padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .door.illus.done .n{top:5%;left:5%;right:auto;width:1.9em;height:1.9em;border-radius:50%;background:rgba(243,232,208,.94);font-size:clamp(14px,2.4vw,20px);box-shadow:0 1px 3px rgba(0,0,0,.4)}
 .envbox{display:flex;gap:14px;align-items:center;background:#f3e8cc;color:#2b2219;border:2px dashed #8a1c1c;border-radius:6px;padding:14px 18px;margin:10px 0;font-size:18px}
 .envn{flex:none;width:56px;height:56px;border-radius:50%;background:#8a1c1c;color:#f2d896;font-family:'Playfair Display';font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 3px #c84a3a}
@@ -228,13 +233,12 @@ body{background:radial-gradient(ellipse at top,#1d3a2c 0%,#0a1510 70%) fixed;ove
 <canvas id="snow"></canvas>
 <div class="wrap">
   <div class="head">
-    <div class="sub">STRASBOURG · DÉCEMBRE 1900 · CHRISTKINDELSMÄRIK</div>
     <h1>L’Étoile de Strasbourg</h1>
-    <div class="sub">Un calendrier de l’Avent à enquêter, une case par jour</div>
+    <p class="sub">Un calendrier de l’Avent à enquêter, Strasbourg, décembre 1900</p>
     <svg class="town" viewBox="0 0 900 120"><g fill="#0d1d15">
       <path d="M0 120V80l20-20 20 20v-10l25-25 25 25v40h20V70l18-22 18 22v50h14V60l30-30 30 30v60h20V85l15-15 15 15v35h16V50l24-30 24 30v70h12V75l22-22 22 22v45h20V30l10-28 10 28 6 0 6-24 6 24v90h22V70l25-25 25 25v50h18V90l14-14 14 14v30h20V55l28-28 28 28v65h16V80l20-20 20 20v40h20V65l26-26 26 26v55h20V85l18-18 18 18v35h20V60l22-22 22 22v60z"/></g></svg>
   </div>
-  <div class="bar"><button class="btn" data-act="intro">📜 L’affaire</button><button class="btn" data-act="carnet">📒 Carnet d’enquête</button></div>
+  <div class="bar"><button class="btn" data-act="intro">L’affaire</button><button class="btn" data-act="carnet">Carnet d’enquête</button></div>
   <div class="doors" id="doors"></div>
   <p class="hintline" style="margin-top:16px">Chaque case s’ouvre le jour venu. Vous avez manqué un jour ? Les cases passées restent ouvertes.</p>
 </div>
@@ -380,27 +384,27 @@ const ORDER=[7,15,1,20,11,3,18,9,23,5,13,2,16,21,8,12,4,19,10,22,14,6,17,24];
 /* ---------- render ---------- */
 function render(){const td=today();
   $('#doors').innerHTML=ORDER.map(d=>{const o=opened(d),done=d===24?S.won:!!S.solved[d];
-    return `<div class="door ${o?'':'locked'} ${done?'done':''} ${d===td&&!done?'today':''} ${d===24?'d24':''}" data-act="door" data-d="${d}"><div class="n">${d}</div><div class="s">${done?'✓ '+SHORT[d]:o?(d===24?'La révélation':'À ouvrir'):'🔒 '+(d===1?'1er':d)+' déc.'}</div></div>`}).join('')}
-function openDay(d){if(!opened(d)){toast(`🔒 Patience… cette case s’ouvre le ${d===1?"1er":d} décembre.`);return}
+    return `<div class="door ${o?'':'locked'} ${done?'done':''} ${d===td&&!done?'today':''} ${d===24?'d24':''}" data-act="door" data-d="${d}"><div class="n">${d}</div><div class="s">${done?'✓ '+SHORT[d]:o?(d===24?'La révélation':(d===td?'Aujourd’hui':'À ouvrir')):(d===1?'1er':d)+' déc.'}</div></div>`}).join('')}
+function openDay(d){if(!opened(d)){toast(`Patience… cette case s’ouvre le ${d===1?"1er":d} décembre.`);return}
   if(!S.seenIntro){intro(()=>openDay(d));return}
   if(d===24)return finale();
   const D=DAYS[d],done=!!S.solved[d],PZ=typeof D.pz==='function'?D.pz():D.pz;
   modal(`<h3 class="mtitle">${d} décembre — ${D.t}</h3>${studioVig(d)}<p class="story">${D.st}</p>${PZ}
   ${done?`<div class="reveal"><h4>✓ Résolu : ${D.s}</h4><p style="margin:0">${D.c}</p></div>`:`<p class="center" style="margin:14px 0 0"><b>${D.q}</b></p><div class="ans"><input id="ans" autocomplete="off" placeholder="Votre réponse"><button class="btn solid" data-act="check">Valider</button></div><div class="lockmsg" id="amsg"></div>
-  <div class="row"><button class="btn ghost" data-act="hint">💡 Un coup de pouce</button><button class="btn ghost" data-act="sol">Voir la réponse</button></div><div id="hbox"></div>`}`,true);
+  <div class="row"><button class="btn ghost" data-act="hint">Un coup de pouce</button><button class="btn ghost" data-act="sol">Voir la réponse</button></div><div id="hbox"></div>`}`,true);
   studioDay(d);
   MA.flip=()=>document.querySelectorAll('#mbody .mirror').forEach(e=>e.classList.toggle('mirror'));
   MA.ws=t=>t.classList.toggle('on');
   MA.hint=()=>{$('#hbox').innerHTML=`<div class="hintbox">${D.h}</div>`};
   MA.sol=()=>{$('#hbox').innerHTML=`<div class="hintbox">Réponse : <b>${D.s}</b></div>`};
-  MA.check=()=>{const v=norm($('#ans').value);if(!v)return;if(A[d].includes(H(v))){S.solved[d]=true;save();bells();render();openDay(d);toast('📒 Nouvel indice dans votre carnet d’enquête.')}else{$('#amsg').textContent='Ce n’est pas ça… réessayez !';const i=$('#ans');i.classList.remove('shake');void i.offsetWidth;i.classList.add('shake')}};
+  MA.check=()=>{const v=norm($('#ans').value);if(!v)return;if(A[d].includes(H(v))){S.solved[d]=true;save();bells();render();openDay(d);toast('Nouvel indice dans votre carnet d’enquête.')}else{$('#amsg').textContent='Ce n’est pas ça… réessayez !';const i=$('#ans');i.classList.remove('shake');void i.offsetWidth;i.classList.add('shake')}};
   const inp=$('#ans');if(inp){inp.addEventListener('keydown',e=>{if(e.key==='Enter')MA.check()});setTimeout(()=>inp.focus(),50)}}
-function intro(after){modal(`<h3 class="mtitle">L’affaire de l’Étoile d’or</h3><div class="paper story"><p style="margin-top:0">Strasbourg, décembre 1900. Au pied de la cathédrale, le <i>Christkindelsmärik</i> embaume le vin chaud et les bredele.</p><p>Chaque Noël, l’<b>Étoile d’or</b>, un joyau du XVe siècle, brille au-dessus de la crèche de la cathédrale. Cette année, elle a disparu avant même l’ouverture du marché.</p><p style="margin-bottom:0">Vous êtes l’inspecteur·rice chargé·e de l’enquête. Chaque jour, une case vous apporte un indice, au prix d’une petite énigme. Le <b>24 décembre</b>, vous devrez désigner le voleur et retrouver l’Étoile avant la messe de minuit.</p></div><ul class="rules"><li>🗓️ Une case par jour, de 5 minutes environ.</li><li>✉️ Certaines cases vous demandent d’<b>ouvrir une enveloppe</b>. Gardez tout ce que vous y trouvez !</li><li>📒 Chaque énigme résolue ajoute un indice à votre carnet.</li><li>🔗 <b>Attention : les cases sont liées.</b> Certaines énigmes ne se résolvent qu’avec un objet ou une réponse trouvés des jours plus tôt. Gardez votre carnet à jour, comme un vrai enquêteur !</li><li>💡 Bloqué ? Un coup de pouce, et même la réponse, sont à portée de clic.</li></ul><div class="row"><button class="btn solid big" data-act="go">${S.seenIntro?'Reprendre l’enquête':'Commencer l’enquête'}</button>${S.seenIntro&&studioOk()?'<button class="btn ghost" data-act="replay">Revoir la nuit du vol</button>':''}</div>`,true);
+function intro(after){modal(`<h3 class="mtitle">L’affaire de l’Étoile d’or</h3><div class="paper story"><p style="margin-top:0">Strasbourg, décembre 1900. Au pied de la cathédrale, le <i>Christkindelsmärik</i> embaume le vin chaud et les bredele.</p><p>Chaque Noël, l’<b>Étoile d’or</b>, un joyau du XVe siècle, brille au-dessus de la crèche de la cathédrale. Cette année, elle a disparu avant même l’ouverture du marché.</p><p style="margin-bottom:0">Vous êtes l’inspecteur·rice chargé·e de l’enquête. Chaque jour, une case vous apporte un indice, au prix d’une petite énigme. Le <b>24 décembre</b>, vous devrez désigner le voleur et retrouver l’Étoile avant la messe de minuit.</p><ul class="rules"><li>Une case par jour, de 5 minutes environ.</li><li>Certaines cases vous demandent d’<b>ouvrir une enveloppe</b>. Gardez tout ce que vous y trouvez !</li><li>Chaque énigme résolue ajoute un indice à votre carnet.</li><li><b>Attention : les cases sont liées.</b> Certaines énigmes ne se résolvent qu’avec un objet ou une réponse trouvés des jours plus tôt. Gardez votre carnet à jour, comme un vrai enquêteur !</li><li>Bloqué ? Un coup de pouce, et même la réponse, sont à portée de clic.</li></ul></div><div class="row"><button class="btn solid big" data-act="go">${S.seenIntro?'Reprendre l’enquête':'Commencer l’enquête'}</button>${S.seenIntro&&studioOk()?'<button class="btn ghost" data-act="replay">Revoir la nuit du vol</button>':''}</div>`,true);
   MA.go=()=>{const first=!S.seenIntro;S.seenIntro=true;save();closeModal();const next=()=>{if(after)after()};if(first)studioCutscene([['ouverture',12]],'La nuit du vol',next);else next()};
   MA.replay=()=>{closeModal();studioCutscene([['ouverture',12]],'La nuit du vol',()=>intro(after))}}
 function carnet(){const ks=Object.keys(DAYS).map(Number).filter(d=>S.solved[d]);
-  const items=[];if(opened(1))items.push('🎡 La roue de chiffrement du commissaire (enveloppe n°1)');if(opened(5))items.push('🪞 Un petit miroir de poche (enveloppe n°5)');if(opened(14))items.push('📖 La carte du lexique allemand (enveloppe n°14)');
-  modal(`<h3 class="mtitle">📒 Carnet d’enquête</h3>${items.length?`<h4 style="color:var(--gold2);margin:4px 0">Dans vos poches</h4>${items.map(i=>`<div class="clue">${i}</div>`).join('')}`:''}<h4 style="color:var(--gold2);margin:12px 0 4px">Indices</h4>${ks.length?ks.map(d=>`<div class="clue"><b>${d} déc. · réponse : ${DAYS[d].s}</b><br>${DAYS[d].c}</div>`).join(''):'<p class="empty">Aucun indice pour l’instant. Ouvrez la case du jour !</p>'}<p class="hintline">${ks.length} case${ks.length>1?'s':''} résolue${ks.length>1?'s':''} sur 23</p>`,true)}
+  const items=[];if(opened(1))items.push('La roue de chiffrement du commissaire (enveloppe n°1)');if(opened(5))items.push('Un petit miroir de poche (enveloppe n°5)');if(opened(14))items.push('La carte du lexique allemand (enveloppe n°14)');
+  modal(`<h3 class="mtitle">Carnet d’enquête</h3>${items.length?`<h4 style="color:var(--gold2);margin:4px 0">Dans vos poches</h4>${items.map(i=>`<div class="clue">${i}</div>`).join('')}`:''}<h4 style="color:var(--gold2);margin:12px 0 4px">Indices</h4>${ks.length?ks.map(d=>`<div class="clue"><b>${d} déc. · réponse : ${DAYS[d].s}</b><br>${DAYS[d].c}</div>`).join(''):'<p class="empty">Aucun indice pour l’instant. Ouvrez la case du jour !</p>'}<p class="hintline">${ks.length} case${ks.length>1?'s':''} résolue${ks.length>1?'s':''} sur 23</p>`,true)}
 function finale(){
   if(S.won)return epilogue();
   const Q=[{k:'who',t:'Qui a volé l’Étoile d’or ?',o:[['anselme','Frère Anselme, le sacristain'],['muller','L’abbé Odilon Muller'],['lili','Lili Wendling, la cheffe de chœur'],['otto','Otto Brandt, l’horloger']]},
@@ -408,7 +412,7 @@ function finale(){
    {k:'why',t:'Quel était son plan ?',o:[['bale','La vendre à un collectionneur de Bâle et mettre une copie dorée à sa place'],['resto','La faire restaurer en secret'],['chorale','Financer la chorale'],['venge','Se venger de l’évêché']]}];
   modal(`<h3 class="mtitle">24 décembre — Minuit</h3>${studioVig(24)}<p class="story">Les cloches sonnent. La cathédrale se remplit pour la messe de minuit. Le commissaire Hummel se penche vers vous : « Alors, inspecteur ? Qui, où et pourquoi ? » Relisez votre carnet d’enquête avant de répondre.</p>
   <div class="final">${Q.map(q=>`<div class="q"><h4>${q.t}</h4><div class="opts">${q.o.map(([v,l])=>`<label class="opt"><input type="radio" name="${q.k}" value="${v}"><span>${l}</span></label>`).join('')}</div></div>`).join('')}</div>
-  <div class="row"><button class="btn ghost" data-act="carnet2">📒 Relire le carnet</button><button class="btn solid big" data-act="verdict">Révéler la vérité</button></div><div class="lockmsg" id="fmsg"></div>`,true);
+  <div class="row"><button class="btn ghost" data-act="carnet2">Relire le carnet</button><button class="btn solid big" data-act="verdict">Révéler la vérité</button></div><div class="lockmsg" id="fmsg"></div>`,true);
   studioDay(24);
   MA.carnet2=carnet;
   MA.verdict=()=>{const a=Q.map(q=>{const c=document.querySelector(`input[name="${q.k}"]:checked`);return c?c.value:null});if(a.includes(null)){$('#fmsg').textContent='Répondez aux trois questions.';return}
