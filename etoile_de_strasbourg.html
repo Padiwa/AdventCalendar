@@ -182,6 +182,8 @@ body{background:radial-gradient(ellipse at top,#1d3a2c 0%,#0a1510 70%) fixed;ove
 .door .n{font-size:clamp(26px,5vw,40px);font-weight:700;text-shadow:0 2px 0 rgba(0,0,0,.4)}
 .door .s{font-family:'EB Garamond',Georgia,serif;font-size:14px;line-height:1.2;text-align:center;padding:0 4px}
 .door:hover{transform:translateY(-3px)}
+:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+.door:focus-visible{outline:3px solid var(--cream);outline-offset:5px}
 .door.locked{cursor:not-allowed}
 .door.locked:hover{transform:none}
 .door.done{background:linear-gradient(160deg,#efe4c8,#d8c79f)!important;color:#5a1414;border-color:var(--gold)}
@@ -424,6 +426,13 @@ function epilogue(){modal(`<h3 class="mtitle center">Joyeux Noël, inspecteur !<
   studioDay(0);MA.replayEnd=()=>{closeModal();studioCutscene([['fin_tour',9.5],['fin_minuit',9.5]],'Le dénouement',epilogue)}}
 
 /* events */
+/* clavier : tout élément [data-act] qui n'est pas un vrai bouton devient focalisable et s'active avec Entrée ou Espace */
+const NATIVE=/^(BUTTON|A|INPUT|SELECT|TEXTAREA|LABEL)$/;
+function kbReady(root){root.querySelectorAll('[data-act]').forEach(el=>{if(NATIVE.test(el.tagName)||el.hasAttribute('tabindex'))return;
+  el.tabIndex=0;el.setAttribute('role','button');
+  if(el.classList.contains('door')){const d=el.dataset.d,lab=el.classList.contains('locked')?'pas encore ouverte':(el.querySelector('.s')?.textContent||'');el.setAttribute('aria-label',`${d==1?'1er':d} décembre : ${lab}`);if(el.classList.contains('locked'))el.setAttribute('aria-disabled','true')}})}
+new MutationObserver(()=>kbReady(document)).observe(document.body,{childList:true,subtree:true});kbReady(document);
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('[role=button][data-act]')){e.preventDefault();e.target.click()}});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;
   if(MA[a])return MA[a](t);if(a==='door')return openDay(+t.dataset.d);if(a==='close')return closeModal();if(a==='intro')return intro();if(a==='carnet')return carnet()});
 $('#overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeModal()});
